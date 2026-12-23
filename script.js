@@ -8,6 +8,20 @@ let audioCtx;
 let analyzer;
 let data;
 
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.floor(canvas.clientWidth * dpr);
+  const height = Math.floor(canvas.clientHeight * dpr);
+
+  if (width > 0 && height > 0 && (canvas.width !== width || canvas.height !== height)) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
 
 file.onchange = () => {
   if (!file.files.length) return;
@@ -39,6 +53,7 @@ audio.onplay = () => {
 };
 
 function draw() {
+  resizeCanvas();
   analyzer.getByteFrequencyData(data);
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -46,9 +61,9 @@ function draw() {
   const barWidth = canvas.width / data.length;
 
   for (let i = 0; i < data.length; i++) {
-    const height = data[i];
+    const height = (data[i] / 255) * canvas.height;
 
-    ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+    ctx.fillStyle = `hsl(${(i / data.length) * 360 + 5}, 80%, 60%)`;
     ctx.fillRect(
       i * barWidth,
       canvas.height - height,
