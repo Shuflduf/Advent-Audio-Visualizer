@@ -79,9 +79,7 @@ function draw() {
     const w = barWidth - 1;
 
     ctx.fillStyle = MOCHA_COLORS[Math.floor((i / data.length) * MOCHA_COLORS.length)];
-
     ctx.fillRect(x, canvas.height - height, w, height);
-
     ctx.fillRect(canvas.width - x - w, 0, w, height);
   }
 

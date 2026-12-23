@@ -3,31 +3,42 @@
   src: url(NikkyouSans.ttf);
 }
 
+:root {
+  --base: #1e1e2e;
+  --text: #cdd6f4;
+  --subtext: #a6adc8;
+  --surface-0: #313244;
+  --surface-1: #45475a;
+  --surface-2: #585b70;
+  --surface-3: #6c7086;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background-color: #1e1e2e;
-  color: #cdd6f4;
+  height: 100vh;
+  background-color: var(--base);
+  color: var(--text);
   font-family: "unbeatable", monospace;
   display: flex;
   flex-direction: column;
 }
 
 .top {
-  background-color: #313244;
+  background-color: var(--surface-0);
   padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .file-picker {
-  background-color: #45475a;
+  background-color: var(--surface-1);
   padding: 6px 12px 6px 6px;
   font-family: "unbeatable", monospace;
   cursor: pointer;
@@ -38,13 +49,13 @@ body {
 }
 
 .file-picker-button {
-  background-color: #585b70;
+  background-color: var(--surface-2);
   padding: 6px 10px;
   transition: background-color 200ms;
 }
 
 .file-picker:hover .file-picker-button {
-  background-color: #6c7086;
+  background-color: var(--surface-3);
 }
 
 #canvas {
@@ -58,5 +69,19 @@ body {
 .hi {
   position: absolute;
   right: 12px;
-  color: #a6adc8;
+  color: var(--subtext);
+}
+
+.frog-rocket {
+  position: absolute;
+  left: 12px;
+  color: var(--subtext);
+}
+
+@media(width < 800px) {
+
+  .hi,
+  .frog-rocket {
+    display: none;
+  }
 }
