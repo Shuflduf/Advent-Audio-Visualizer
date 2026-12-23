@@ -52,10 +52,10 @@ audio.onplay = () => {
     analyzer.connect(audioCtx.destination);
 
     analyzer.fftSize = 128;
+    analyzer.smoothingTimeConstant = 0.7
 
     data = new Uint8Array(analyzer.frequencyBinCount);
 
-    console.log(data);
   }
 
   audioCtx.resume();
