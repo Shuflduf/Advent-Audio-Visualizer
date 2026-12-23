@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "unbeatable";
+  src: url(NikkyouSans.ttf);
+}
+
+body {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  font-family: "unbeatable", monospace;
+}
+
+.top {
+  background-color: #313244;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.file-picker {
+  background-color: #45475a;
+  padding: 6px 12px 6px 6px;
+  font-family: "unbeatable", monospace;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.file-picker-button {
+  background-color: #585b70;
+  padding: 6px 10px;
+  transition: background-color 200ms;
+}
+
+.file-picker:hover .file-picker-button {
+  background-color: #6c7086;
+}

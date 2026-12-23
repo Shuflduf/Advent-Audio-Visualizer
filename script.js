@@ -1,4 +1,5 @@
 const file = document.getElementById("file");
+const fileLabel = document.getElementById("file-label");
 const audio = document.getElementById("audio");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
@@ -11,6 +12,7 @@ let data;
 file.onchange = () => {
   if (!file.files.length) return;
 
+  fileLabel.textContent = file.files[0].name;
   audio.src = URL.createObjectURL(file.files[0]);
 };
 
