@@ -54,3 +54,9 @@ body {
   min-height: 0;
   margin-top: 8px;
 }
+
+.hi {
+  position: absolute;
+  right: 12px;
+  color: #a6adc8;
+}

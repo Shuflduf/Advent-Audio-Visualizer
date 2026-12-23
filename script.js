@@ -79,11 +79,8 @@ function draw() {
 
     ctx.fillStyle = MOCHA_COLORS[Math.floor((i / data.length) * MOCHA_COLORS.length)];
 
-    // Bottom: rises up from the bottom edge
     ctx.fillRect(x, canvas.height - height, w, height);
 
-    // Top: 180° rotated duplicate, hangs down from the top edge
-    // (mirrored horizontally so low notes line up with high notes)
     ctx.fillRect(canvas.width - x - w, 0, w, height);
   }
 
