@@ -59,17 +59,21 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   const barWidth = canvas.width / data.length;
+  const maxHeight = canvas.height / 2;
 
   for (let i = 0; i < data.length; i++) {
-    const height = (data[i] / 255) * canvas.height;
+    const height = (data[i] / 255) * maxHeight;
+    const x = i * barWidth;
+    const w = barWidth - 1;
 
     ctx.fillStyle = `hsl(${(i / data.length) * 360 + 5}, 80%, 60%)`;
-    ctx.fillRect(
-      i * barWidth,
-      canvas.height - height,
-      barWidth - 1,
-      height
-    );
+
+    // Bottom: rises up from the bottom edge
+    ctx.fillRect(x, canvas.height - height, w, height);
+
+    // Top: 180° rotated duplicate, hangs down from the top edge
+    // (mirrored horizontally so low notes line up with high notes)
+    ctx.fillRect(canvas.width - x - w, 0, w, height);
   }
 
   requestAnimationFrame(draw);
