@@ -71,6 +71,7 @@ function draw() {
 
   const barWidth = canvas.width / data.length;
   const maxHeight = canvas.height / 2;
+  const points = [];
 
   for (let i = 0; i < data.length; i++) {
     const height = (data[i] / 255) * maxHeight;
@@ -82,6 +83,31 @@ function draw() {
     ctx.fillRect(x, canvas.height - height, w, height);
 
     ctx.fillRect(canvas.width - x - w, 0, w, height);
+  }
+
+  for (let i = 0; i < data.length; i++) {
+    const bottomHeight = (data[i] / 255) * maxHeight;
+    const topHeight = (data[data.length - 1 - i] / 255) * maxHeight;
+    const x = i * barWidth + barWidth / 2;
+    const y = (topHeight + (canvas.height - bottomHeight)) / 2;
+    points.push({ x, y });
+  }
+
+  if (points.length > 1) {
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length - 1; i++) {
+      const xc = (points[i].x + points[i + 1].x) / 2;
+      const yc = (points[i].y + points[i + 1].y) / 2;
+      ctx.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
+    }
+    const last = points[points.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.strokeStyle = "#cdd6f4";
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.stroke();
   }
 
   requestAnimationFrame(draw);
