@@ -4,6 +4,17 @@ const audio = document.getElementById("audio");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
+const MOCHA_COLORS = [
+  "#f38ba8",
+  "#fab387",
+  "#f9e2af",
+  "#a6e3a1",
+  "#94e2d5",
+  "#89dceb",
+  "#b4befe",
+  "#cba6f7",
+];
+
 let audioCtx;
 let analyzer;
 let data;
@@ -66,7 +77,7 @@ function draw() {
     const x = i * barWidth;
     const w = barWidth - 1;
 
-    ctx.fillStyle = `hsl(${(i / data.length) * 360 + 5}, 80%, 60%)`;
+    ctx.fillStyle = MOCHA_COLORS[Math.floor((i / data.length) * MOCHA_COLORS.length)];
 
     // Bottom: rises up from the bottom edge
     ctx.fillRect(x, canvas.height - height, w, height);
